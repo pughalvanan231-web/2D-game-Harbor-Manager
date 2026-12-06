@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor Manager — 2D Port Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Harbor HUD">
+      <div class="brand">
+        <div class="anchor-emblem" aria-hidden="true">⚓</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>HARBOR MANAGER</h1>
+            <span class="level-badge" id="levelBadge">LVL 1 / 2</span>
+          </div>
+          <span class="subtitle" id="levelSubtitle">Calm Bay (Tutorial)</span>
+        </div>
+      </div>
+
+      <div class="telemetry-group">
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hudScore">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIMER</span>
+          <span class="stat-value" id="hudTimer">01:30</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SHIPS</span>
+          <span class="stat-value" id="hudShips">0 / 4</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">CRANES</span>
+          <span class="stat-value" id="hudCranes">2 FREE</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">COMBO</span>
+          <span class="stat-value" id="hudCombo">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="pauseBtn" class="btn-harbor" type="button">Pause</button>
+        <button id="levelsBtn" class="btn-harbor" type="button">Levels</button>
+        <button id="restartBtn" class="btn-harbor" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="560" tabindex="0" aria-label="Harbor Manager Canvas"></canvas>
+      </div>
+
+      <section id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">HARBOR MANAGER</h2>
+          <p class="desc">Guide incoming ships to their matching-color berths, assign cranes to load/unload cargo, and avoid collisions before time runs out!</p>
+          <ul class="instructions">
+            <li><strong>1.</strong> Click a <strong>Ship</strong>, then click its matching <strong>Berth</strong> (or open water to steer).</li>
+            <li><strong>2.</strong> Click a <strong>Docked Ship</strong> (or a <strong>Crane</strong>) to start cargo operations.</li>
+            <li><strong>3.</strong> Avoid ship-to-ship and buoy collisions!</li>
+          </ul>
+          <div class="actions">
+            <button id="playBtn" class="btn-harbor btn-primary" type="button">Play Level 1</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pauseOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="card">
+          <h2 id="pauseTitle">HARBOR PAUSED</h2>
+          <p class="desc">Operations suspended. Resume when ready.</p>
+          <div class="actions">
+            <button id="resumeBtn" class="btn-harbor btn-primary" type="button">Resume</button>
+            <button id="pauseRestartBtn" class="btn-harbor" type="button">Restart</button>
+            <button id="pauseMenuBtn" class="btn-harbor" type="button">Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="levelSelectOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+        <div class="card">
+          <h2 id="levelsTitle">SELECT HARBOR</h2>
+          <p class="desc">Choose a port sector to manage.</p>
+          <div class="actions">
+            <button id="selectLvl1Btn" class="btn-harbor btn-primary" type="button">Level 1: Calm Bay</button>
+            <button id="selectLvl2Btn" class="btn-harbor" type="button">Level 2: Busy Port</button>
+            <button id="closeLevelsBtn" class="btn-harbor" type="button">Back</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div id="resultCard" class="card">
+          <h2 id="resultTitle">PORT CLEARED!</h2>
+          <p id="resultBody">All cargo operations completed safely.</p>
+          <div class="actions">
+            <button id="nextLevelBtn" class="btn-harbor btn-primary hidden" type="button">Next Level</button>
+            <button id="retryBtn" class="btn-harbor" type="button">Restart</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
